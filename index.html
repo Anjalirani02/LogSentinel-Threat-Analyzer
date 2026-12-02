@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Browser-based brute-force and threat log analyser for SSH auth.log and web access logs.">
+<title>Brute-Force &amp; Threat Log Analyzer</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>🛡️ Brute-Force &amp; Threat Log Analyzer</h1>
+  <p class="sub">Load an SSH auth.log or Apache/Nginx access log. Everything is analysed in your browser; nothing is uploaded.</p>
+
+  <div class="card controls">
+    <div><label for="file">Log files</label><input id="file" type="file" multiple accept=".log,.txt,.1"></div>
+    <div><label for="fmt">Log format</label><select id="fmt"><option value="auto">Auto-detect</option><option value="ssh">SSH / auth.log</option><option value="web">Web access log</option></select></div>
+    <div><label for="thr">Failed attempts to flag: <b id="thrV">5</b></label><input id="thr" type="range" min="3" max="50" value="5"></div>
+    <div><label for="win">Time window (min): <b id="winV">10</b></label><input id="win" type="range" min="1" max="60" value="10"></div>
+    <div><button class="primary" id="sample">Load sample data</button></div>
+  </div>
+
+  <div id="empty" class="card empty">Choose a log file, or click <b>Load sample data</b> to see the dashboard in action.</div>
+
+  <div id="dash" class="hide">
+    <div id="alert" class="alert hide"></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="grid">
+      <div class="card"><h2>Top attacking IPs</h2><div class="chart"><canvas id="cIps"></canvas></div></div>
+      <div class="card"><h2>Failed logins over time</h2><div class="chart"><canvas id="cTime"></canvas></div></div>
+      <div class="card"><h2>Most targeted usernames</h2><div class="chart"><canvas id="cUsers"></canvas></div></div>
+      <div class="card"><h2>Activity by hour of day</h2><div class="chart"><canvas id="cHours"></canvas></div></div>
+    </div>
+    <div class="card" style="margin-bottom:16px">
+      <h2>Attacker details</h2>
+      <label style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="all"> Include non-flagged IPs</label>
+      <div class="scroll"><table id="tbl"><thead><tr><th>IP</th><th>Severity</th><th>Failures</th><th>Burst</th><th>Users</th><th>Top user</th><th>First seen</th><th>Last seen</th><th>Type</th><th>Compromised</th></tr></thead><tbody></tbody></table></div>
+      <p class="muted" id="detailHead">Click a row to inspect that IP’s events.</p>
+      <div class="scroll"><pre id="detail"></pre></div>
+    </div>
+    <div class="card">
+      <h2>Threat report</h2>
+      <pre id="report"></pre>
+      <div class="row" id="dlRow">
+        <button data-dl="txt">⬇ Report (.txt)</button><button data-dl="csv">⬇ Flagged IPs (.csv)</button>
+        <button data-dl="json">⬇ Report (.json)</button><button data-dl="block">⬇ Blocklist (.txt)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
