@@ -1,9 +1,9 @@
 # 🛡️ Automated Brute-Force & Threat Log Analyzer
-<img width="1646" height="885" alt="Screenshot 2026-12-02 151229" src="https://github.com/user-attachments/assets/5b03bc3a-af6d-439c-bcbf-fe27c77563d0" />
+<img width="1920" height="1080" alt="Screenshot 2026-12-02 194550" src="https://github.com/user-attachments/assets/f14dc94a-f044-4dbd-ad5d-6d06f990df55" />
 
 A browser-based security dashboard built with **HTML, CSS and JavaScript**. It parses raw server log files, detects brute-force login attacks, highlights the top attacking IP addresses with charts, and generates a downloadable threat report.
 
-## Problem Statement
+# Problem Statement
 
 System administrators generate thousands of server and authentication log lines every day, which makes manual detection of failed-login attacks and suspicious IP addresses nearly impossible. This tool parses the logs automatically and surfaces brute-force attempts and malicious activity.
 
