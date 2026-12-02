@@ -1,4 +1,5 @@
 # 🛡️ Automated Brute-Force & Threat Log Analyzer
+<img width="1646" height="885" alt="Screenshot 2026-12-02 151229" src="https://github.com/user-attachments/assets/5b03bc3a-af6d-439c-bcbf-fe27c77563d0" />
 
 A browser-based security dashboard built with **HTML, CSS and JavaScript**. It parses raw server log files, detects brute-force login attacks, highlights the top attacking IP addresses with charts, and generates a downloadable threat report.
 
